@@ -52,7 +52,12 @@ class EventController extends Controller
     public function edit(Event $event)
     {
         return Inertia::render('Events/Edit', [
-            'event' => $event->only('id', 'title', 'start_date', 'description'),
+            'event' => [
+                'id' => $event->id,
+                'title' => $event->title,
+                'description' => $event->description,
+                'start_date' => $event->start_date->format('Y-m-d\TH:i'),
+            ],
         ]);
     }
 

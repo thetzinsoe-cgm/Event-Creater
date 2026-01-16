@@ -1,6 +1,11 @@
 <template>
   <div class="edit container">
-    <h1>Edit Event</h1>
+    <Header>
+      <template #title>
+        <h1>Edit Event</h1>
+      </template>
+      <template #actions></template>
+    </Header>
 
     <form @submit.prevent="submit" class="form-card">
       <div class="field">
@@ -23,7 +28,7 @@
 
       <div class="actions">
         <button type="submit" :disabled="form.processing" class="btn primary">Save</button>
-        <a href="/events" class="btn">Cancel</a>
+        <Link href="/events" class="btn">Cancel</Link>
       </div>
     </form>
   </div>
@@ -31,6 +36,8 @@
 
 <script setup>
 import { useForm } from '@inertiajs/vue3'
+import Header from '../Shared/Header.vue'
+import { Link } from '@inertiajs/vue3'
 const props = defineProps({ event: Object })
 
 const form = useForm({

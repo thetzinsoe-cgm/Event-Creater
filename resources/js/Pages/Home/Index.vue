@@ -1,16 +1,23 @@
 <template>
   <div class="home container">
-    <h1 class="home-title">Welcome</h1>
-    <p class="home-lead">Choose an action:</p>
+    <Header :showBack="false">
+      <template #title>
+        <h1 class="home-title">Welcome</h1>
+        <p class="home-lead">Choose an action:</p>
+      </template>
+      <template #actions></template>
+    </Header>
 
     <div class="home-actions">
-      <a href="/events" class="btn">Show Events</a>
-      <a href="/events/create" class="btn btn-primary">Create Event</a>
+      <Link href="/events" class="btn">Show Events</Link>
+      <Link href="/events/create" class="btn btn-primary">Create Event</Link>
     </div>
   </div>
 </template>
 
 <script setup>
+import Header from '../Shared/Header.vue'
+import { Link } from '@inertiajs/vue3'
 </script>
 
 <style scoped>
