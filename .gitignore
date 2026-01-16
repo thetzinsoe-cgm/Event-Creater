@@ -1,3 +1,37 @@
+.env
+.env.*
+/node_modules
+/vendor
+/public/hot
+/public/build
+/storage/framework/cache/data
+/storage/framework/sessions
+/storage/framework/views
+/storage/logs
+
+# Ignore compiled assets and caches
+.vite
+.phpunit.result.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Optional: local sqlite database
+/database/database.sqlite
 *.log
 .DS_Store
 .env
