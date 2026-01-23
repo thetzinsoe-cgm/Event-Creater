@@ -1,36 +1,60 @@
 <template>
-  <div class="create container">
+  <div class="min-h-screen bg-slate-50/50">
     <Header>
       <template #title>
-        <h1>Create Event</h1>
+        <h1 class="text-xl font-bold text-slate-900">Create Event</h1>
       </template>
-      <template #actions></template>
     </Header>
 
-    <form @submit.prevent="submit" class="form-card">
-      <div class="field">
-        <label>Title</label>
-        <input v-model="form.title" type="text" />
-        <p v-if="form.errors.title" class="error">{{ form.errors.title }}</p>
-      </div>
+    <main class="container mx-auto px-4 py-12 max-w-2xl">
+      <div class="card animate-slide-up">
+        <form @submit.prevent="submit" class="space-y-6">
+          <div class="space-y-2">
+            <label class="block font-semibold text-slate-700">Title</label>
+            <input
+              v-model="form.title"
+              type="text"
+              placeholder="What's the name of the event?"
+              class="w-full px-4 py-2 border border-pink-100 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none transition-all"
+            />
+            <p v-if="form.errors.title" class="text-red-500 text-sm mt-1">{{ form.errors.title }}</p>
+          </div>
 
-      <div class="field">
-        <label>Start Date</label>
-        <input v-model="form.start_date" type="datetime-local" />
-        <p v-if="form.errors.start_date" class="error">{{ form.errors.start_date }}</p>
-      </div>
+          <div class="space-y-2">
+            <label class="block font-semibold text-slate-700">Start Date & Time</label>
+            <input
+              v-model="form.start_date"
+              type="datetime-local"
+              class="w-full px-4 py-2 border border-pink-100 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none transition-all"
+            />
+            <p v-if="form.errors.start_date" class="text-red-500 text-sm mt-1">{{ form.errors.start_date }}</p>
+          </div>
 
-      <div class="field">
-        <label>Description</label>
-        <textarea v-model="form.description"></textarea>
-        <p v-if="form.errors.description" class="error">{{ form.errors.description }}</p>
-      </div>
+          <div class="space-y-2">
+            <label class="block font-semibold text-slate-700">Description</label>
+            <textarea
+              v-model="form.description"
+              rows="4"
+              placeholder="Tell us more about the event..."
+              class="w-full px-4 py-2 border border-pink-100 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none transition-all resize-none"
+            ></textarea>
+            <p v-if="form.errors.description" class="text-red-500 text-sm mt-1">{{ form.errors.description }}</p>
+          </div>
 
-      <div class="actions">
-        <button type="submit" :disabled="form.processing" class="btn primary">Create</button>
-        <Link href="/" class="btn">Cancel</Link>
+          <div class="flex items-center gap-4 pt-4">
+            <button
+              type="submit"
+              :disabled="form.processing"
+              class="btn btn-primary flex-1"
+            >
+              <template v-if="form.processing">Creating...</template>
+              <template v-else>Create Event</template>
+            </button>
+            <Link href="/events" class="btn btn-secondary px-8">Cancel</Link>
+          </div>
+        </form>
       </div>
-    </form>
+    </main>
   </div>
 </template>
 
@@ -47,14 +71,20 @@ function submit() {
 </script>
 
 <style scoped>
-.create { padding: 1.25rem }
-.form-card { max-width:720px; background:#fff; padding:1rem; border-radius:10px; box-shadow: 0 4px 14px rgba(2,6,23,0.06); border:1px solid #eef2f7 }
-.field { margin-bottom: .75rem }
-.field label { display:block; font-weight:600; margin-bottom:.25rem }
-.field input, .field textarea { width:100%; padding:.6rem; border:1px solid #e5e7eb; border-radius:8px }
-.actions { margin-top: 1rem; display:flex; gap:.5rem }
-.error { color:#dc2626; font-size:.9rem }
-.btn { padding:.5rem .75rem; border-radius:8px; border:1px solid #e5e7eb; background:transparent; text-decoration:none; color:inherit }
-.btn.primary { background:#0ea5a4; color:white; border-color:transparent }
-.cancel { align-self:center }
+@reference "../../../css/app.css";
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
